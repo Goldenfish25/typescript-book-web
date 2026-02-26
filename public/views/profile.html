@@ -1,0 +1,27 @@
+<section class="profile-container">
+    <div class="profile-header" style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 20px; margin-bottom: 30px;">
+        <div id="profile-initial" class="avatar-circle" style="width: 80px; height: 80px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold;">?</div>
+        <div>
+            <h2 id="profile-name" style="margin: 0;"></h2>
+            <p id="profile-role" class="text-muted" style="margin: 5px 0 0;"></p>
+        </div>
+        <button class="btn-outline" style="margin-left: auto;" onclick="window.toggleEditMode()">✏️ Sửa hồ sơ</button>
+    </div>
+
+    <div class="profile-content">
+        <div style="margin-bottom: 30px;">
+            <h3>🌟 Gợi ý dành riêng cho Luan</h3>
+            <div id="suggestions-container" class="book-grid" style="margin-top: 15px;"></div>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3>❤️ Tủ sách yêu thích</h3>
+            <div id="wishlist-container" class="book-grid" style="margin-top: 15px;"></div>
+        </div>
+
+        <div>
+            <h3>💬 Đánh giá gần đây</h3>
+            <div id="my-reviews-list" class="review-grid" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolyBook - Thư viện số Modular</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo" onclick="window.navigate('home')">📚 PolyBook</div>
+            
+            <nav class="main-nav">
+                <div id="auth-links">
+                    <button class="btn-outline" onclick="window.navigate('login')">Đăng nhập</button>
+                    <button class="btn-primary" onclick="window.navigate('register')">Đăng ký</button>
+                </div>
+
+                <div id="user-links" class="hidden" style="display: flex; align-items: center; gap: 15px;">
+                    
+                    <div class="notification-wrapper" style="position: relative; cursor: pointer;" onclick="window.toggleNotify()">
+                        <span id="notify-bell" style="font-size: 1.2rem;">🔔</span>
+                        <span id="notify-count" class="hidden" style="position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.65rem; font-weight: bold; border: 2px solid white;">0</span>
+                        
+                        <div id="notify-dropdown" class="hidden" style="position: absolute; top: 35px; right: 0; width: 280px; background: white; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); z-index: 1001; padding: 15px; border: 1px solid #e2e8f0;">
+                            <p style="font-size: 0.85rem; font-weight: 700; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 10px;">Thông báo của Luan</p>
+                            <div id="notify-list" style="max-height: 250px; overflow-y: auto;">
+                                </div>
+                        </div>
+                    </div>
+
+                    <span id="nav-username" style="font-weight: 600; color: var(--text-dark);"></span>
+                    
+                    <button id="admin-btn" class="btn-outline hidden" onclick="window.navigate('admin')">Quản trị</button>
+                    <button class="btn-outline" onclick="window.navigate('profile')">Tài khoản</button>
+                    <button class="btn-danger" onclick="window.logout()" style="padding: 8px 12px;">Thoát</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container" style="min-height: 80vh; padding-top: 2rem; padding-bottom: 4rem;">
+        <div class="loader-container" style="text-align: center; margin-top: 100px;">
+            <div class="loader"></div>
+            <p style="margin-top: 20px; color: #64748b;">Đang tải tri thức từ PolyBook...</p>
+        </div>
+    </main>
+
+    <footer style="background: white; border-top: 1px solid #e2e8f0; padding: 20px 0; text-align: center; color: #94a3b8; font-size: 0.9rem;">
+        <p>&copy; 2026 PolyBook Project - Made for Da Nang Students</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

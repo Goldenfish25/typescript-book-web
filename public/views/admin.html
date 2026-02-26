@@ -1,0 +1,149 @@
+<div class="admin-container">
+    <nav class="admin-tabs" style="display: flex; gap: 15px; margin-bottom: 2.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+        <button class="tab-btn active" onclick="window.switchTab('dashboard')">📊 Dashboard</button>
+        <button class="tab-btn" onclick="window.switchTab('books')">📚 Quản lý Sách</button>
+        <button class="tab-btn" onclick="window.switchTab('users')">👥 Thành viên</button>
+        <button class="tab-btn" onclick="window.switchTab('reviews')">💬 Kiểm duyệt</button>
+    </nav>
+
+    <section id="tab-dashboard" class="tab-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Người dùng</h3>
+                <p id="stat-users-total">0</p>
+                <small id="stat-users-online" style="color: #10b981;">0 đang trực tuyến</small>
+            </div>
+            <div class="stat-card">
+                <h3>Lượt xem sách</h3>
+                <p id="stat-books-views">0</p>
+                <small>Tổng tương tác toàn sàn</small>
+            </div>
+            <div class="stat-card warning">
+                <h3>Chờ kiểm duyệt</h3>
+                <p id="stat-reviews-pending">0</p>
+                <small>Đánh giá mới từ cộng đồng</small>
+            </div>
+            <div class="stat-card danger">
+                <h3>Tài khoản bị khóa</h3>
+                <p id="stat-users-banned">0</p>
+                <small>Vi phạm quy định PolyBook</small>
+            </div>
+        </div>
+
+        <div class="dashboard-charts" style="margin-top: 30px; display: grid; grid-template-columns: 1fr; gap: 25px;">
+            <div class="chart-box" style="background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow);">
+                <h3 style="margin-bottom: 20px;">📂 Phân bổ sách theo thể loại</h3>
+                <div id="category-chart-bars">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-books" class="tab-content hidden">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3>Danh sách sách hệ thống</h3>
+            <button class="btn-primary" onclick="window.openAddBookModal()">+ Thêm sách mới</button>
+        </header>
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ISBN</th>
+                        <th>Tiêu đề</th>
+                        <th>Tác giả</th>
+                        <th>Thể loại</th>
+                        <th style="text-align: center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-book-list">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-users" class="tab-content hidden">
+        <h3>Quản lý người dùng PolyBook</h3>
+        <div class="table-responsive">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Quyền hạn</th>
+                        <th>Trạng thái</th>
+                        <th style="text-align: center;">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-user-list">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="tab-reviews" class="tab-content hidden">
+        <h3>Đánh giá cần xử lý</h3>
+        <div id="admin-review-list" class="admin-review-grid" style="margin-top: 20px;">
+            </div>
+    </section>
+
+    <div id="add-book-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px;">
+            <header style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h4>📚 Thêm cuốn sách mới cho Luan</h4>
+                <span class="close-btn" onclick="window.closeAddBookModal()" style="cursor: pointer;">&times;</span>
+            </header>
+            <form id="add-book-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="text" name="isbn" placeholder="Mã ISBN" required>
+                    <input type="text" name="title" placeholder="Tên sách" required>
+                    <input type="text" name="author" placeholder="Tác giả" required>
+                    <input type="text" name="category" placeholder="Thể loại (VD: Backend)">
+                </div>
+                <textarea name="description" placeholder="Mô tả tóm tắt sách..." style="width: 100%; height: 100px; margin-top: 15px;"></textarea>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Lưu vào thư viện</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+    .tab-btn { padding: 12px 24px; border: none; background: none; cursor: pointer; font-weight: 600; color: #64748b; transition: 0.3s; }
+    .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+    
+    /* Stats Cards */
+    .stat-card { background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow); border-bottom: 5px solid var(--primary); transition: transform 0.2s; }
+    .stat-card:hover { transform: translateY(-5px); }
+    .stat-card.warning { border-bottom-color: #f59e0b; }
+    .stat-card.danger { border-bottom-color: #ef4444; }
+    .stat-card p { font-size: 2.2rem; font-weight: 800; margin: 10px 0; color: #1e293b; }
+
+    /* Tables */
+    .admin-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+    .admin-table th { background: #f8fafc; padding: 15px; text-align: left; color: #64748b; font-size: 0.85rem; text-transform: uppercase; }
+    .admin-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+
+    /* Status Colors */
+    .status-active { color: #10b981; font-weight: bold; background: #ecfdf5; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+    .status-banned { color: #ef4444; font-weight: bold; background: #fef2f2; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+
+    .hidden { display: none !important; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-content { background: white; padding: 30px; border-radius: 16px; width: 90%; }
+
+    /* Hiệu ứng nhịp thở cho các thẻ cần xử lý gấp */
+    @keyframes pulse-red {
+        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .pulse-warning {
+        animation: pulse-red 2s infinite;
+        background-color: #fff1f2 !important;
+    }
+
+    /* Hiệu ứng mượt mà cho thanh biểu đồ */
+    .progress-fill {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+</style>

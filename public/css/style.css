@@ -1,0 +1,195 @@
+/* public/css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-dark: #0f172a;
+    --text-light: #64748b;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.hidden { display: none !important; }
+
+/* --- Layout --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* --- Header & Navigation --- */
+header.main-header {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.main-nav { display: flex; gap: 10px; align-items: center; }
+
+/* --- Buttons --- */
+button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+.btn-outline:hover { background: #eff6ff; }
+
+.btn-danger { background: #ef4444; color: white; }
+
+/* --- Book Grid & Cards --- */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.book-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.book-card:hover { transform: translateY(-5px); }
+
+.book-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #e2e8f0; /* Fallback khi ảnh vỡ */
+}
+
+.book-card-info { padding: 15px; }
+.book-card-info h4 { font-size: 1.1rem; margin-bottom: 5px; color: var(--text-dark); }
+.book-card-info p { font-size: 0.9rem; color: var(--text-light); }
+
+/* --- Reading Area --- */
+.reader-area {
+    font-family: 'Merriweather', serif;
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 40px;
+    background: #fdfdf6;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.review-card {
+    background: #fff;
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.rating-stars { color: #f59e0b; }
+
+/* Tìm kiếm trên Header */
+.search-box {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 5px 15px;
+    width: 300px;
+    border: 1px solid #e2e8f0;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    padding: 5px;
+}
+
+.search-box button {
+    background: transparent;
+    color: var(--primary);
+    padding: 0;
+}
+
+/* Badge thống kê */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.rating-stars {
+    color: var(--accent);
+}
+
+/* Nút phân trang */
+.pagination button {
+    margin: 0 5px;
+    padding: 5px 12px;
+    background: white;
+    border: 1px solid #ddd;
+    color: var(--text-dark);
+}
+
+.pagination button.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.chapter-item {
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-radius: 6px;
+}
+.chapter-item:hover {
+    background: #f1f5f9;
+    color: var(--primary);
+}

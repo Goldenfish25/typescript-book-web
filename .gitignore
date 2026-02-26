@@ -1,0 +1,11 @@
+# Các thư mục rác và thư viện
+node_modules/
+dist/
+.DS_Store
+
+# Thông tin bảo mật (Chứa URI MongoDB của Luan)
+.env
+
+# Các file logs
+npm-debug.log*
+yarn-error.log*

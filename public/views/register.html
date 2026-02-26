@@ -1,0 +1,38 @@
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Đăng ký thành viên PolyBook</h2>
+        <p class="text-muted">Tham gia cộng đồng yêu sách tại Da Nang</p>
+        
+        <div class="form-group">
+            <label for="reg-username">Tên đăng nhập</label>
+            <input type="text" id="reg-username" placeholder="Ví dụ: luan_tran">
+        </div>
+
+        <div class="form-group">
+            <label for="reg-password">Mật khẩu</label>
+            <input type="password" id="reg-password" placeholder="Nhập ít nhất 6 ký tự">
+        </div>
+
+        <div class="form-group">
+            <label for="reg-confirm">Xác nhận mật khẩu</label>
+            <input type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu">
+        </div>
+
+        <button class="btn-auth" onclick="handleRegister()">Tạo tài khoản</button>
+
+        <div class="auth-footer">
+            Đã có tài khoản? <a href="#" onclick="window.navigate('login')">Đăng nhập tại đây</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Style riêng cho trang Auth nếu không để trong style.css */
+    .auth-wrapper { display: flex; justify-content: center; padding: 40px 0; }
+    .auth-card { width: 100%; max-width: 400px; padding: 30px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .form-group input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+    .btn-auth { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .auth-footer { margin-top: 20px; text-align: center; font-size: 0.9rem; }
+</style>
